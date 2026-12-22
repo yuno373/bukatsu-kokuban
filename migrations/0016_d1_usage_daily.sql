@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS d1_usage_daily (
+  date TEXT PRIMARY KEY,
+  rows_read INTEGER NOT NULL DEFAULT 0,
+  rows_written INTEGER NOT NULL DEFAULT 0,
+  queries INTEGER NOT NULL DEFAULT 0
+);

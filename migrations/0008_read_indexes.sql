@@ -1,0 +1,22 @@
+-- D1読み取り行数削減用インデックス（アプリ起動時にも自動作成される）
+CREATE INDEX IF NOT EXISTS idx_users_name ON users(name);
+CREATE INDEX IF NOT EXISTS idx_user_roles_user ON user_roles(user_id);
+CREATE INDEX IF NOT EXISTS idx_reactions_post ON reactions(post_id, emoji);
+CREATE INDEX IF NOT EXISTS idx_reactions_message ON reactions(message_id);
+CREATE INDEX IF NOT EXISTS idx_message_reads_user ON message_reads(user_id, message_id);
+CREATE INDEX IF NOT EXISTS idx_messages_thread_deleted ON messages(thread_id, is_deleted, id);
+CREATE INDEX IF NOT EXISTS idx_notifications_user_type_created ON notifications(user_id, type, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_questions_asker ON questions(asker_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_questions_target ON questions(target_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_consultations_student ON consultations(student_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_consultations_teacher ON consultations(teacher_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_survey_answers_survey_user ON survey_answers(survey_id, user_id);
+CREATE INDEX IF NOT EXISTS idx_survey_answers_question ON survey_answers(question_id, answer);
+CREATE INDEX IF NOT EXISTS idx_survey_questions_survey ON survey_questions(survey_id, order_num);
+CREATE INDEX IF NOT EXISTS idx_files_r2key ON files(r2_key);
+CREATE INDEX IF NOT EXISTS idx_posts_file_url ON posts(file_url);
+CREATE INDEX IF NOT EXISTS idx_users_avatar ON users(avatar_url);
+CREATE INDEX IF NOT EXISTS idx_profile_change_user_status ON profile_change_requests(user_id, status);
+CREATE INDEX IF NOT EXISTS idx_users_club ON users(club);
+CREATE INDEX IF NOT EXISTS idx_users_committee ON users(committee);
+CREATE INDEX IF NOT EXISTS idx_users_grade_class ON users(grade, class_num);
