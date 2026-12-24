@@ -203,23 +203,31 @@ footer a{color:#e8cf7a}
 <script>
 document.getElementById('applyForm').addEventListener('submit', async function(e){
   e.preventDefault();
+  var form=this;
   var btn=document.getElementById('submitBtn'), res=document.getElementById('result');
   btn.disabled=true; btn.textContent='送信中…';
-  var fd=new FormData(this), data={};
+  res.style.display='none'; res.textContent='';
+  var fd=new FormData(form), data={};
   fd.forEach(function(v,k){data[k]=v;});
   data._subject='【部活動黒板】申込み・問い合わせ';
   data._template='table';
+  var ctrl=new AbortController();
+  var timer=setTimeout(function(){ctrl.abort();},10000);
   try{
-    var r=await fetch('https://formsubmit.co/ajax/bukatsu.kokuban.info@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-    if(!r.ok) throw new Error('send failed');
+    var r=await fetch('https://formsubmit.co/ajax/bukatsu.kokuban.info@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctrl.signal});
+    var body=null;
+    try{ body=await r.json(); }catch(_){}
+    if(!r.ok || (body && body.success===false)) throw new Error('send failed');
     res.style.display='block'; res.style.color='#0d3d2c';
     res.textContent='送信しました。運営者からメールでご連絡します。';
-    this.reset();
+    form.reset();
   }catch(err){
     res.style.display='block'; res.style.color='#b00020';
-    res.textContent='送信できませんでした。お手数ですが bukatsu.kokuban.info@gmail.com へ直接メールをお願いします。';
+    res.innerHTML='送信できませんでした（通信が混み合っている可能性があります）。時間をおいて再度お試しいただくか、お手数ですが <a href="mailto:bukatsu.kokuban.info@gmail.com?subject=%E3%80%90%E9%83%A8%E6%B4%BB%E5%8B%95%E9%BB%92%E6%9D%BF%E3%80%91%E7%94%B3%E8%BE%BC%E3%81%BF%E3%83%BB%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">bukatsu.kokuban.info@gmail.com</a> へ直接メールをお願いします。入力内容はそのまま残っています。';
+  }finally{
+    clearTimeout(timer);
+    btn.disabled=false; btn.textContent='送信する';
   }
-  btn.disabled=false; btn.textContent='送信する';
 });
 </script>
 </body>
