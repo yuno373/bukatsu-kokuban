@@ -168,29 +168,11 @@ footer a{color:#e8cf7a}
 <section id="apply" class="alt"><div class="wrap">
 <h2>申込み・問い合わせ</h2>
 <p class="lead">下のフォームからお送りください。運営者へ直接届きます。</p>
-<form id="applyForm">
-<label>学校名<span class="req">必須</span></label>
-<input name="学校名" required placeholder="例：○○市立○○中学校">
-<label>担当者名<span class="req">必須</span></label>
-<input name="担当者名" required placeholder="例：山田 太郎">
-<label>メールアドレス<span class="req">必須</span></label>
-<input name="email" type="email" required placeholder="例：school@example.jp">
-<label>電話番号</label>
-<input name="電話番号" type="tel" placeholder="例：04-0000-0000">
-<label>希望開始日</label>
-<input name="希望開始日" type="date">
-<label>申込み内容<span class="req">必須</span></label>
-<div class="radio">
-<label><input type="radio" name="申込み内容" value="試用（1か月無料）" required>試用（1か月無料）</label>
-<label><input type="radio" name="申込み内容" value="有料プラン">有料プラン</label>
-<label><input type="radio" name="申込み内容" value="問い合わせのみ">問い合わせのみ</label>
+<div style="background:#fff;border:2px solid #0d3d2c;border-radius:10px;padding:40px;max-width:760px;margin:0 auto;text-align:center">
+<p style="font-size:19px;line-height:1.8">申込み・問い合わせは、下のボタンからGoogleフォームでお送りください。<br>運営者へ直接届き、メールでご連絡します。</p>
+<p style="margin-top:28px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe3xjWf0Yx6eS9FHxpC8tdO-qjWG0CcLdEXi-VA8yGwl6cMKg/viewform" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">申込み・問い合わせフォームを開く</a></p>
+<p style="margin-top:22px">メールでのお問い合わせ：<a href="mailto:bukatsu.kokuban.info@gmail.com">bukatsu.kokuban.info@gmail.com</a></p>
 </div>
-<label>メッセージ</label>
-<textarea name="メッセージ" placeholder="ご質問やご希望があればご記入ください"></textarea>
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-<button class="btn" type="submit" id="submitBtn">送信する</button>
-<div id="result"></div>
-</form>
 </div></section>
 
 <footer>
@@ -200,35 +182,5 @@ footer a{color:#e8cf7a}
 お問い合わせ：<a href="mailto:bukatsu.kokuban.info@gmail.com">bukatsu.kokuban.info@gmail.com</a></p>
 </footer>
 
-<script>
-document.getElementById('applyForm').addEventListener('submit', async function(e){
-  e.preventDefault();
-  var form=this;
-  var btn=document.getElementById('submitBtn'), res=document.getElementById('result');
-  btn.disabled=true; btn.textContent='送信中…';
-  res.style.display='none'; res.textContent='';
-  var fd=new FormData(form), data={};
-  fd.forEach(function(v,k){data[k]=v;});
-  data._subject='【部活動黒板】申込み・問い合わせ';
-  data._template='table';
-  var ctrl=new AbortController();
-  var timer=setTimeout(function(){ctrl.abort();},10000);
-  try{
-    var r=await fetch('https://formsubmit.co/ajax/bukatsu.kokuban.info@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctrl.signal});
-    var body=null;
-    try{ body=await r.json(); }catch(_){}
-    if(!r.ok || (body && body.success===false)) throw new Error('send failed');
-    res.style.display='block'; res.style.color='#0d3d2c';
-    res.textContent='送信しました。運営者からメールでご連絡します。';
-    form.reset();
-  }catch(err){
-    res.style.display='block'; res.style.color='#b00020';
-    res.innerHTML='送信できませんでした（通信が混み合っている可能性があります）。時間をおいて再度お試しいただくか、お手数ですが <a href="mailto:bukatsu.kokuban.info@gmail.com?subject=%E3%80%90%E9%83%A8%E6%B4%BB%E5%8B%95%E9%BB%92%E6%9D%BF%E3%80%91%E7%94%B3%E8%BE%BC%E3%81%BF%E3%83%BB%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">bukatsu.kokuban.info@gmail.com</a> へ直接メールをお願いします。入力内容はそのまま残っています。';
-  }finally{
-    clearTimeout(timer);
-    btn.disabled=false; btn.textContent='送信する';
-  }
-});
-</script>
 </body>
 </html>
