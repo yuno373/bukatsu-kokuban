@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yuno373.github.io/bukatsu-kokuban/sitemap.xml
