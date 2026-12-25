@@ -1,0 +1,4 @@
+Contact: mailto:bukatsu.kokuban.info@gmail.com
+Expires: 2027-12-25T00:00:00.000Z
+Preferred-Languages: ja
+Canonical: https://yuno373.github.io/bukatsu-kokuban/.well-known/security.txt
