@@ -1,2 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://yuno373.github.io/bukatsu-kokuban/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://yuno373.github.io/bukatsu-kokuban/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://yuno373.github.io/bukatsu-kokuban/terms.html</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
+<url><loc>https://yuno373.github.io/bukatsu-kokuban/privacy.html</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
+<url><loc>https://yuno373.github.io/bukatsu-kokuban/tokushoho.html</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
+</urlset>
