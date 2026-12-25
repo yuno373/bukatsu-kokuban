@@ -18,8 +18,8 @@
 <meta property="og:url" content="https://yuno373.github.io/bukatsu-kokuban/">
 <meta property="og:site_name" content="ネクストボード（旧・部活動黒板）">
 <meta name="twitter:card" content="summary">
-<meta property="og:image" content="https://yuno373.github.io/bukatsu-kokuban/images/icon.png">
-<meta name="twitter:image" content="https://yuno373.github.io/bukatsu-kokuban/images/icon.png">
+<meta property="og:image" content="https://yuno373.github.io/bukatsu-kokuban/images/nextboard-icon.png">
+<meta name="twitter:image" content="https://yuno373.github.io/bukatsu-kokuban/images/nextboard-icon.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="images/nextboard-icon.png">
 <script type="application/ld+json">
@@ -30,7 +30,7 @@
 :root{--green:#0b4d33;--green2:#0d5c3e;--deep:#083d29;--orange:#f59a23;--orange2:#e8890c;--ink:#1f2a24;--muted:#5c6a62;--line:#e2e8e3;--pale:#eef5f0}
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:84px}
-body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip}body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
 a{text-decoration:none}
 img{max-width:100%;height:auto}
 .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
@@ -100,7 +100,10 @@ footer{border-top:1px solid var(--line);padding:34px 0}
 .fwrap img{width:38px;height:38px;border-radius:8px}
 .fwrap .fname{font-weight:800;color:var(--green);font-size:17px}
 .fwrap .copy{margin-left:auto}
-@media(max-width:900px){.hero .txt,.tablet{flex:none;width:100%;max-width:100%}.tablet{padding:10px;border-radius:18px}.hero .wrap{gap:36px}.shots figure{width:100%}.shots img{max-width:100%}nav a:not(.btn){display:none}.brand{font-size:17px;white-space:nowrap}.btn.small{white-space:nowrap;padding:10px 14px;font-size:14px}.hwrap{gap:8px}.hero .appname{font-size:25px;flex-wrap:wrap}.hero .appname span{white-space:nowrap;margin-left:0}.fwrap{flex-wrap:wrap}.fwrap .copy{margin-left:0}.hero .wrap{flex-direction:column;padding-top:52px;padding-bottom:60px}.hero h1{font-size:33px}.cards,.shots,.steps{grid-template-columns:1fr}.two,.faqgrid{grid-template-columns:1fr}.safety{grid-template-columns:1fr}section{padding:56px 0}.wrap,.hwrap,.fwrap{padding-left:20px;padding-right:20px}}
+@media(max-width:1100px){nav a:not(.btn){display:none}.hero .wrap{flex-direction:column;align-items:stretch;gap:36px}.hero .txt{flex:none;width:100%;max-width:760px}.tablet{flex:none;width:100%;max-width:720px;margin:0 auto}}
+@media(min-width:601px) and (max-width:900px){.cards,.steps,.safety{grid-template-columns:1fr 1fr!important}.shots figure{max-width:640px;margin:0 auto;width:100%}}
+@media(max-width:900px){.hero .txt{flex:none;width:100%}.tablet{flex:none;width:100%;max-width:720px;padding:10px;border-radius:18px}.hero .wrap{gap:36px}.shots figure{width:100%}.shots img{max-width:100%}nav a:not(.btn){display:none}.brand{font-size:17px;white-space:nowrap}.btn.small{white-space:nowrap;padding:10px 14px;font-size:14px}.hwrap{gap:8px}.hero .appname{font-size:25px;flex-wrap:wrap}.hero .appname span{white-space:nowrap;margin-left:0}.fwrap{flex-wrap:wrap}.fwrap .copy{margin-left:0}.hero .wrap{flex-direction:column;padding-top:52px;padding-bottom:60px}.hero h1{font-size:33px}.cards,.shots,.steps{grid-template-columns:1fr}.two,.faqgrid{grid-template-columns:1fr}.safety{grid-template-columns:1fr}section{padding:56px 0}.wrap,.hwrap,.fwrap{padding-left:20px;padding-right:20px}}
+@media(max-width:420px){.hwrap{padding-left:14px;padding-right:14px;gap:7px}.hwrap img{width:32px;height:32px}.brand{font-size:15px}.brand-sub{font-size:9px}.btn.small{padding:8px 10px;font-size:13px}.hero h1{font-size:29px}.wrap{padding-left:16px;padding-right:16px}}
 </style></head><body><header><div class="hwrap"><img src="images/grid-systems-icon-192.png" alt="グリッドシステムズ アイコン" width="192" height="192"><div class="brand">Grid Systems<span class="brand-sub">グリッドシステムズ</span></div>
 <nav><a href="#features">機能</a><a href="#safety">安心・安全</a><a href="#price">料金</a><a href="#faq">よくある質問</a><a href="#apply">お申込み</a><a class="btn small" href="https://docs.google.com/forms/d/e/1FAIpQLSe3xjWf0Yx6eS9FHxpC8tdO-qjWG0CcLdEXi-VA8yGwl6cMKg/viewform" target="_blank" rel="noopener noreferrer">無料相談・お申込み</a></nav></div></header>
 <div class="hero">
